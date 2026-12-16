@@ -6,15 +6,7 @@ import Link from 'next/link'
 import toast from 'react-hot-toast'
 import { tags } from '../lib/tags'
 import { ChevronLeft } from 'lucide-react'
-import { Button, Input, Combobox } from 'glisse'
-import {
-  Dialog,
-  DialogDescription,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogClose,
-} from '../components/Dialog'
+import { Button, Input, Combobox, Modal } from 'glisse'
 
 export default function Item({ item }) {
   const [name, setName] = useState(item.name)
@@ -134,29 +126,23 @@ export default function Item({ item }) {
           >
             <span className='text-2xl font-bold p-4'>Delete</span>
           </Button>
-          <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogContent className='w-full max-w-md bg-white p-6 dark:bg-zinc-900'>
-              <DialogHeader>
-                <DialogTitle className='text-red-500'>
-                  Delete?
-                </DialogTitle>
-                <DialogDescription className='text-zinc-600 dark:text-zinc-400'>
-                  Are you sure you want to delete this item?
-                </DialogDescription>
-              </DialogHeader>
+          <Modal 
+            open={isOpen} 
+            onOpenChange={setIsOpen} 
+            title={<div className="text-xl text-red-500">Delete?</div>} 
+            footer={
               <div className='mt-6 flex flex-col space-y-4'>
                 <Button
-                  className='inline-flex items-center justify-center self-end text-xl font-bold btn border-red-600 text-red-600 hover:text-red-500 hover:border-red-500 focus:outline-none'
                   destructive
-                  disabled={isUpdating}
                   onClick={del}
                 >
                   Delete
                 </Button>
               </div>
-              <DialogClose className='text-zinc-600 dark:text-zinc-400' />
-            </DialogContent>
-          </Dialog>
+            }
+          >
+             Are you sure you want to delete this item?
+          </Modal>
         </div>
       </div>
     </div>
