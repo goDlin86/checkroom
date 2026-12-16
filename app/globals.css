@@ -52,3 +52,7 @@ body {
   color: var(--foreground);
   background: var(--background);
 }
+
+input {
+  text-align: center;
+}

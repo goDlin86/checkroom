@@ -5,6 +5,7 @@ import TagItems from './TagItems'
 import LookItems from './LookItems'
 import { tags } from '../lib/tags'
 import { useState } from 'react'
+import { Button } from 'glisse'
 
 export default function Items({ items }) {
   const [isLook, setIsLook] = useState(false)
@@ -12,15 +13,15 @@ export default function Items({ items }) {
   return (
     <>
       <div className="flex my-1 justify-around">
-        <Link className="text-xl font-bold text-center btn" href="/items/add">Add item</Link>
-        <div className={"text-xl font-bold text-center btn " + (isLook ? "bg-zinc-800" : "")} onClick={() => setIsLook(!isLook)}>
-          Create look 
-          <div className="inline text-sm bg-betacolor/5 px-2 rounded-sm text-betacolor">beta</div>
-        </div>
+        <Button><Link className="text-xl font-bold text-center" href="/items/add">Add item</Link></Button>
+        <Button onClick={() => setIsLook(!isLook)}>
+          <span className={"text-xl font-bold text-center " + (isLook ? "bg-zinc-800" : "")}>Create look</span>
+          <span className="absolute -top-2 -right-2 text-sm bg-betacolor/10 px-2 rounded-sm text-betacolor">beta</span>
+        </Button>
       </div>
       <div className="py-4 overflow-x-scroll whitespace-nowrap scrollbar text-sm">
         {tags.map(tag => (
-          <a className="mx-1 btn border-1" href={`#${tag}`} key={tag}>{tag}</a>
+          <Button size="sm" className="mx-1"><a href={`#${tag}`} key={tag}>{tag}</a></Button>
         ))}
       </div>      
       <div className="px-4 lg:px-0">

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { auth, signOut } from '../lib/auth'
 import { LogIn, LogOut } from 'lucide-react'
+import { Button } from 'glisse'
 
 export async function Auth() {
   let session = await auth()
@@ -15,7 +16,7 @@ export async function Auth() {
         await signOut()
       }}
     >
-      <button className="btn" type="submit"><LogOut /></button>
+      <Button type="submit" icon={<LogOut />} />
     </form>
   )
 }

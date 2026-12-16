@@ -6,6 +6,7 @@ import Link from 'next/link'
 import toast from 'react-hot-toast'
 import { tags } from '../lib/tags'
 import { ChevronLeft } from 'lucide-react'
+import { Button, Input, Combobox } from 'glisse'
 import {
   Dialog,
   DialogDescription,
@@ -83,15 +84,15 @@ export default function Item({ item }) {
 
   return (
     <div className="flex flex-col items-center">
-      <Link className="text-xl btn" href="/items"><ChevronLeft /></Link>
+      <Button icon={<Link className="text-xl" href="/items"><ChevronLeft /></Link>} />
       <div className="text-2xl font-bold py-4">Edit Item</div>
 
       <div className="w-full max-w-96">
         <div className="relative max-w-56 mx-auto overflow-hidden rounded-2xl">
           <img className="block object-cover w-full h-72 text-center" src={item.url} />
         </div>
-        <input 
-          className="rounded-full w-full mt-4 px-4 py-1 bg-white/10 border-2 border-white/10 text-center font-[family-name:var(--font-geist-mono)]" 
+        <Input 
+          className='mx-auto mt-4'
           name="name" 
           type="text" 
           placeholder="Name"
@@ -99,8 +100,8 @@ export default function Item({ item }) {
           onChange={e => setName(e.target.value)}
           required 
         />
-        <input 
-          className="rounded-full w-full mt-4 px-4 py-1 bg-white/10 border-2 border-white/10 text-center font-[family-name:var(--font-geist-mono)]" 
+        <Input 
+          className='mx-auto mt-4'
           name="price" 
           type="text" 
           placeholder="Price" 
@@ -108,35 +109,31 @@ export default function Item({ item }) {
           onChange={e => setPrice(e.target.value)}
           required
         />
-        <select 
+        <Combobox 
           id="tags" 
           name="tags" 
-          className="block mx-auto bg-white/10 mt-4 px-4 py-1 rounded-full text-center" 
+          className='mt-4 mx-auto'
           value={selectedTag} 
-          onChange={e => setSelectedTag(e.target.value)}
-        >
-          {tags.map(tag => (
-            <option key={tag} value={tag}>{tag}</option>
-          ))}
-        </select>
+          onValueChange={setSelectedTag}
+          items={tags.map(tag => ({ value: tag }))}
+        />
         <p className="mt-4 text-center">Added {item.createdAt.toLocaleDateString("en-US", { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', timeZone: 'Europe/Moscow' })}</p>
         <div className="flex mt-4 justify-around">
-          <button 
-            className="btn text-2xl font-bold" 
+          <Button 
             type="button" 
             disabled={isUpdating || (selectedTag === item.tag && name === item.name && price === item.price)}
             onClick={update}
           >
-            Update
-          </button>
-          <button 
-            className="btn border-red-700 text-red-700 text-2xl font-bold disabled:text-red-500/10 disabled:border-red-500/10 hover:text-red-500 hover:border-red-500"
+            <span className='text-2xl font-bold p-4'>Update</span>
+          </Button>
+          <Button 
+            destructive
             type="button"
             disabled={isUpdating}
             onClick={() => setIsOpen(true)}
           >
-            Delete
-          </button>
+            <span className='text-2xl font-bold p-4'>Delete</span>
+          </Button>
           <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogContent className='w-full max-w-md bg-white p-6 dark:bg-zinc-900'>
               <DialogHeader>
@@ -148,13 +145,14 @@ export default function Item({ item }) {
                 </DialogDescription>
               </DialogHeader>
               <div className='mt-6 flex flex-col space-y-4'>
-                <button
+                <Button
                   className='inline-flex items-center justify-center self-end text-xl font-bold btn border-red-600 text-red-600 hover:text-red-500 hover:border-red-500 focus:outline-none'
+                  destructive
                   disabled={isUpdating}
                   onClick={del}
                 >
                   Delete
-                </button>
+                </Button>
               </div>
               <DialogClose className='text-zinc-600 dark:text-zinc-400' />
             </DialogContent>

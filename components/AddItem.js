@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 import { tags } from '../lib/tags'
 import { Copy, ChevronLeft } from 'lucide-react'
 import { TextShimmer } from './TextShimmer'
+import { Button, Input, Combobox } from 'glisse'
 
 export default function AddItem() {
   const inputFileRef = useRef(null)
@@ -101,7 +102,7 @@ export default function AddItem() {
 
   return (
     <div className="flex flex-col items-center">
-      <Link className="text-xl btn" href="/items"><ChevronLeft /></Link>
+      <Button icon={<Link className="text-xl" href="/items"><ChevronLeft /></Link>} />
       <div className="text-2xl font-bold py-4">Add Item</div>
 
       <form className="w-full max-w-96"
@@ -136,13 +137,13 @@ export default function AddItem() {
           <div className={inputURL === "" ? "" : "hidden"}>
             <div className="relative flex flex-col items-center p-20 w-full bg-white/5 border-4 border-white/10 border-dashed rounded-2xl">
               <div className="bg-betacolor/5 px-2 rounded-sm text-betacolor">beta</div>
-              <div className="shrink-0 bg-white/5 py-2 px-4 my-3 border-2 border-white/10 rounded-lg"><Copy /></div>
+              <Button icon={<Copy />} className="my-3" />
               <div className="text-white/20 text-center">get item data by URL from clipboard</div>
               <div className="absolute left-0 top-0 w-full h-full opacity-0 cursor-pointer focus:outline-none" onClick={getItemData}></div>
             </div>
             <div className="my-4 text-center text-white/40">or</div>
             <div className="relative flex flex-col items-center p-20 w-full bg-white/5 border-4 border-white/10 border-dashed rounded-2xl">
-              <div className="shrink-0 bg-white/5 py-2 px-4 mb-3 border-2 border-white/10 rounded-lg uppercase">Choose image</div>
+              <Button className="mb-3 uppercase">Choose image</Button>
               <div className="text-white/20 text-center">or drag and drop image here</div>
               <input className="absolute left-0 top-0 w-full h-full opacity-0 cursor-pointer focus:outline-none" type="file" accept="image/*" ref={inputFileRef} 
                 onChange={async () => {
@@ -168,49 +169,45 @@ export default function AddItem() {
           </div>
           <div className="mt-2 text-center">AI classification</div>
           <div className="text-center">{AIClass === "" ? <TextShimmer duration={0.5}>...</TextShimmer>  : AIClass}</div>
-          <input 
-            className="rounded-full w-full mt-4 px-4 py-1 bg-white/10 border-2 border-white/10 text-center font-[family-name:var(--font-geist-mono)]" 
+          <Input 
+            className='mx-auto mt-4'
             name="name" 
             type="text" 
             ref={inputName} 
             placeholder="Name"
             required 
           />
-          <input 
-            className="rounded-full w-full mt-4 px-4 py-1 bg-white/10 border-2 border-white/10 text-center font-[family-name:var(--font-geist-mono)]" 
+          <Input 
+            className='mx-auto mt-4'
             name="price" 
             type="text" 
             ref={inputPrice} 
             placeholder="Price" 
             required
           />
-          <select 
+          <Combobox 
             id="tags" 
             name="tags" 
-            className="block mx-auto bg-white/10 mt-4 px-4 py-1 rounded-full text-center" 
+            className='mt-4 mx-auto'
             value={selectedTag} 
-            onChange={e => setSelectedTag(e.target.value)}
-          >
-            {tags.map(tag => (
-              <option key={tag} value={tag}>{tag}</option>
-            ))}
-          </select>
+            onValueChange={setSelectedTag}
+            items={tags.map(tag => ({ value: tag }))}
+          />
           <div className="flex mt-4 justify-around">
-            <button 
-              className="text-2xl font-bold btn" 
+            <Button
               type="reset" 
               disabled={isUploading} 
               onClick={reset}
             >
-              Reset
-            </button>
-            <button 
-              className="text-2xl font-bold btn" 
+              <span className="text-2xl font-bold p-4">Reset</span>
+            </Button>
+            <Button 
+              variant='filled'
               type="submit" 
               disabled={isUploading}
             >
-              Add
-            </button>
+              <span className="text-2xl font-bold p-4">Add</span>
+            </Button>
           </div>
         </div>
       </form>
