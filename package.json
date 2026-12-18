@@ -17,7 +17,7 @@
     "clsx": "^2",
     "glisse": "^1.0.2",
     "lucide-react": "^1",
-    "motion": "^14",
+    "motion": "^15",
     "next": "^16",
     "next-auth": "beta",
     "react": "^19",

@@ -21,7 +21,7 @@ export default function Items({ items }) {
       </div>
       <div className="py-4 overflow-x-scroll whitespace-nowrap scrollbar text-sm">
         {tags.map(tag => (
-          <Button size="sm" className="mx-1"><a href={`#${tag}`} key={tag}>{tag}</a></Button>
+          <Button key={tag} size="sm" className="mx-1"><a href={`#${tag}`}>{tag}</a></Button>
         ))}
       </div>      
       <div className="px-4 lg:px-0">

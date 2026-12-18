@@ -18,7 +18,7 @@ export default async function Home() {
   const unionQuery = queries.join(' UNION ALL ')
 
   try {
-    data = await sql.query(unionQuery)//`SELECT * FROM items WHERE owner = ${user.email} ORDER BY "createdAt" DESC;`
+    data = await sql.query(unionQuery)
   } catch (e) {
     console.log(e)
   }

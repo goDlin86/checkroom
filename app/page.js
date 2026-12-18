@@ -7,7 +7,7 @@ export default async function Home() {
     <div className="container mx-auto max-w-4xl">
       <header className="p-4 flex place-content-between">
         <Link className="text-4xl transition-colors duration-500 hover:text-white/50" href="/">
-          <TextShimmer>checkroom</TextShimmer>
+          <TextShimmer className="font-bold">checkroom</TextShimmer>
         </Link>
       </header>
       <Link href="/login" className="block mt-4 underline text-center text-2xl">
