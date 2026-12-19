@@ -76,7 +76,9 @@ export default function Item({ item }) {
 
   return (
     <div className="flex flex-col items-center">
-      <Button icon={<Link className="text-xl" href="/items"><ChevronLeft /></Link>} />
+      <Link className="text-xl" href="/items">
+        <Button icon={<ChevronLeft />} />
+      </Link>
       <div className="text-2xl font-bold py-4">Edit Item</div>
 
       <div className="w-full max-w-96">
@@ -89,7 +91,7 @@ export default function Item({ item }) {
           type="text" 
           placeholder="Name"
           defaultValue={item.name}
-          onChange={e => setName(e.target.value)}
+          onValueChange={value => setName(value)}
           required 
         />
         <Input 
@@ -98,7 +100,7 @@ export default function Item({ item }) {
           type="text" 
           placeholder="Price" 
           defaultValue={item.price}
-          onChange={e => setPrice(e.target.value)}
+          onValueChange={value => setPrice(value)}
           required
         />
         <Combobox 

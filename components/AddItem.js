@@ -102,7 +102,9 @@ export default function AddItem() {
 
   return (
     <div className="flex flex-col items-center">
-      <Button icon={<Link className="text-xl" href="/items"><ChevronLeft /></Link>} />
+      <Link className="text-xl" href="/items">
+        <Button icon={<ChevronLeft />} />
+      </Link>
       <div className="text-2xl font-bold py-4">Add Item</div>
 
       <form className="w-full max-w-96"

@@ -13,7 +13,11 @@ export default function Items({ items }) {
   return (
     <>
       <div className="flex my-1 justify-around">
-        <Button><Link className="text-xl font-bold text-center" href="/items/add">Add item</Link></Button>
+        <Link href="/items/add">
+          <Button>
+            <span className="text-xl font-bold text-center">Add item</span>
+          </Button>
+        </Link>
         <Button onClick={() => setIsLook(!isLook)}>
           <span className={"text-xl font-bold text-center " + (isLook ? "bg-zinc-800" : "")}>Create look</span>
           <span className="absolute -top-2 -right-2 text-sm bg-betacolor/10 px-2 rounded-sm text-betacolor">beta</span>
@@ -21,7 +25,7 @@ export default function Items({ items }) {
       </div>
       <div className="py-4 overflow-x-scroll whitespace-nowrap scrollbar text-sm">
         {tags.map(tag => (
-          <Button key={tag} size="sm" className="mx-1"><a href={`#${tag}`}>{tag}</a></Button>
+          <a href={`#${tag}`}><Button key={tag} size="sm" className="mx-1">{tag}</Button></a>
         ))}
       </div>      
       <div className="px-4 lg:px-0">
