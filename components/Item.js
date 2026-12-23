@@ -16,8 +16,6 @@ export default function Item({ item }) {
   const [isOpen, setIsOpen] = useState(false)
 
   async function update(e) {
-    e.preventDefault()
-
     setIsUpdating(true)
     const toastId = toast.loading('Loading...')
     const response = await fetch(
@@ -47,8 +45,6 @@ export default function Item({ item }) {
   }
 
   async function del(e) {
-    e.preventDefault()
-
     setIsOpen(false)
     setIsUpdating(true)
     const toastId = toast.loading('Loading...')
@@ -91,7 +87,7 @@ export default function Item({ item }) {
           type="text" 
           placeholder="Name"
           defaultValue={item.name}
-          onValueChange={value => setName(value)}
+          onValueChange={setName}
           required 
         />
         <Input 
@@ -100,7 +96,7 @@ export default function Item({ item }) {
           type="text" 
           placeholder="Price" 
           defaultValue={item.price}
-          onValueChange={value => setPrice(value)}
+          onValueChange={setPrice}
           required
         />
         <Combobox 
@@ -115,7 +111,7 @@ export default function Item({ item }) {
         <div className="flex mt-4 justify-around">
           <Button 
             type="button" 
-            disabled={isUpdating || (selectedTag === item.tag && name === item.name && price === item.price)}
+            disabled={isUpdating || (selectedTag === item.tag && name === item.name && price === item.price) || name === '' || price === ''}
             onClick={update}
           >
             <span className='text-2xl font-bold p-4'>Update</span>
